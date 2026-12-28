@@ -10,6 +10,38 @@ const SESSAO_HORAS = 24 * 7;
 const MAX_FOTO = 6 * 1024 * 1024;
 const TIPOS_FOTO = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
 
+// Arquivos do site: vêm da pasta public/ do repositório no GitHub (com cache na Cloudflare).
+// Em teste local com "wrangler dev", vêm da própria pasta public/ (binding ASSETS).
+const ORIGEM = "https://raw.githubusercontent.com/brunoclauriano-cmd/vc-imports-site/main/public";
+const TIPOS = {
+  html: "text/html; charset=utf-8", css: "text/css; charset=utf-8", js: "text/javascript; charset=utf-8",
+  json: "application/json", txt: "text/plain; charset=utf-8", png: "image/png", jpg: "image/jpeg",
+  jpeg: "image/jpeg", webp: "image/webp", svg: "image/svg+xml", ico: "image/x-icon", xml: "application/xml"
+};
+async function arquivo(req, env, p) {
+  if (env.ASSETS) return env.ASSETS.fetch(req);
+  let caminho = p.endsWith("/") ? p + "index.html" : p;
+  if (caminho.includes("..")) return new Response("Não encontrado", { status: 404 });
+  const ext = (caminho.split(".").pop() || "").toLowerCase();
+  if (!TIPOS[ext]) {
+    // endereço sem extensão: tenta como pasta
+    return Response.redirect(new URL(p + "/", req.url).toString(), 301);
+  }
+  const midia = /^(png|jpe?g|webp|svg|ico)$/.test(ext);
+  const r = await fetch(ORIGEM + caminho, { cf: { cacheEverything: true, cacheTtl: midia ? 86400 : 120 } });
+  if (!r.ok) {
+    return new Response("<!doctype html><meta charset=utf-8><title>Página não encontrada</title><p style='font-family:sans-serif'>Página não encontrada. <a href='/'>Voltar ao site</a></p>",
+      { status: 404, headers: { "Content-Type": "text/html; charset=utf-8" } });
+  }
+  return new Response(r.body, {
+    headers: {
+      "Content-Type": TIPOS[ext],
+      "Cache-Control": midia ? "public, max-age=86400" : "public, max-age=60",
+      "X-Content-Type-Options": "nosniff"
+    }
+  });
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -30,7 +62,7 @@ export default {
         return json({ erro: "Não encontrado." }, 404);
       }
       if (p === "/admin") return Response.redirect(url.origin + "/admin/", 301);
-      const resp = await env.ASSETS.fetch(req);
+      const resp = await arquivo(req, env, p);
       if (p.startsWith("/admin/")) {
         const r = new Response(resp.body, resp);
         r.headers.set("Cache-Control", "no-store");

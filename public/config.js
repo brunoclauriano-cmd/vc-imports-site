@@ -67,6 +67,22 @@ window.VC_CONFIG = {
       ]
     },
     {
+      nome: "TANK", modelo: "Zub", categoria: "Scooter",
+      motor: "1000W", velocidade: "32 km/h", preco: "R$ 11.500,00",
+      imagens: ["imagens/tank-zub-1.jpg", "imagens/tank-zub-2.jpg", "imagens/tank-zub-3.jpg", "imagens/tank-zub-4.jpg", "imagens/tank-zub-5.jpg"],
+      destaques: [
+        "Motor de 1000W",
+        "Bateria de lítio 76V 27Ah",
+        "Suporta até 150 kg",
+        "Velocidade máxima de 32 km/h",
+        "Freios a disco",
+        "Marcha ré",
+        "Piloto automático",
+        "Pisca-alerta",
+        "Acompanha baú"
+      ]
+    },
+    {
       nome: "Soyan Falcon", modelo: "SY-86", categoria: "Scooter",
       motor: "1000W", autonomia: "72 km", preco: "R$ 10.999,00",
       imagens: ["imagens/falcon-1.jpg", "imagens/falcon-2.jpg", "imagens/falcon-3.jpg"],
@@ -119,6 +135,21 @@ window.VC_CONFIG = {
       ]
     },
     {
+      nome: "Panda", modelo: "WD4", categoria: "Scooter",
+      motor: "1000W", autonomia: "45 a 55 km", preco: "R$ 7.999,00",
+      imagens: ["imagens/panda-wd4-1.jpg", "imagens/panda-wd4-2.jpg", "imagens/panda-wd4-3.jpg"],
+      destaques: [
+        "Motor de 1000W",
+        "Bateria de lítio removível 60V 24Ah",
+        "Autonomia de 45 a 55 km",
+        "Suporta até 180 kg",
+        "Bluetooth",
+        "Marcha ré",
+        "Cartão NFC",
+        "Alarme e trava nas rodas"
+      ]
+    },
+    {
       nome: "Irun", modelo: "S12", categoria: "Scooter",
       motor: "1000W", autonomia: "75 km", velocidade: "32 km/h", preco: "R$ 8.800,00",
       imagens: ["imagens/irun-s12-1.jpg"],
@@ -133,6 +164,23 @@ window.VC_CONFIG = {
         "Marcha ré",
         "Pisca-alerta",
         "Suporta até 180 kg"
+      ]
+    },
+    {
+      nome: "Irun", modelo: "S13", categoria: "Scooter",
+      motor: "1000W", autonomia: "75 km", preco: "R$ 9.500,00",
+      imagens: ["imagens/irun-s13-1.jpg"],
+      destaques: [
+        "Motor de 1000W",
+        "Bateria de lítio removível 60V 24Ah",
+        "Autonomia de 75 km",
+        "Recarga em 5 horas",
+        "Suporta até 180 kg",
+        "Bluetooth",
+        "Marcha ré",
+        "Piloto automático",
+        "Cartão NFC",
+        "Alarme e trava nas rodas"
       ]
     },
     {

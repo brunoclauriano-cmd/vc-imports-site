@@ -12,11 +12,13 @@ const TIPOS_FOTO = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "web
 
 // Arquivos do site: vêm da pasta public/ do repositório no GitHub (com cache na Cloudflare).
 // Em teste local com "wrangler dev", vêm da própria pasta public/ (binding ASSETS).
-const ORIGEM = "https://raw.githubusercontent.com/brunoclauriano-cmd/vc-imports-site/main/public";
+// "cfg:ref_site" no KV guarda o commit publicado; sem ele, usa a branch main.
+const ORIGEM = "https://raw.githubusercontent.com/brunoclauriano-cmd/vc-imports-site/";
 const TIPOS = {
   html: "text/html; charset=utf-8", css: "text/css; charset=utf-8", js: "text/javascript; charset=utf-8",
   json: "application/json", txt: "text/plain; charset=utf-8", png: "image/png", jpg: "image/jpeg",
-  jpeg: "image/jpeg", webp: "image/webp", svg: "image/svg+xml", ico: "image/x-icon", xml: "application/xml"
+  jpeg: "image/jpeg", webp: "image/webp", svg: "image/svg+xml", ico: "image/x-icon", xml: "application/xml",
+  mp4: "video/mp4"
 };
 async function arquivo(req, env, p) {
   if (env.ASSETS) return env.ASSETS.fetch(req);
@@ -27,19 +29,26 @@ async function arquivo(req, env, p) {
     // endereço sem extensão: tenta como pasta
     return Response.redirect(new URL(p + "/", req.url).toString(), 301);
   }
-  const midia = /^(png|jpe?g|webp|svg|ico)$/.test(ext);
-  const r = await fetch(ORIGEM + caminho, { cf: { cacheEverything: true, cacheTtl: midia ? 86400 : 120 } });
+  const midia = /^(png|jpe?g|webp|svg|ico|mp4)$/.test(ext);
+  const ref = (await env.VC.get("cfg:ref_site", { cacheTtl: 60 })) || "main";
+  const fixo = ref !== "main";
+  const faixa = req.headers.get("Range");
+  const r = await fetch(ORIGEM + ref + "/public" + caminho, {
+    headers: faixa ? { Range: faixa } : {},
+    cf: { cacheEverything: true, cacheTtl: fixo ? 86400 : (midia ? 86400 : 120) }
+  });
   if (!r.ok) {
     return new Response("<!doctype html><meta charset=utf-8><title>Página não encontrada</title><p style='font-family:sans-serif'>Página não encontrada. <a href='/'>Voltar ao site</a></p>",
       { status: 404, headers: { "Content-Type": "text/html; charset=utf-8" } });
   }
-  return new Response(r.body, {
-    headers: {
-      "Content-Type": TIPOS[ext],
-      "Cache-Control": midia ? "public, max-age=86400" : "public, max-age=60",
-      "X-Content-Type-Options": "nosniff"
-    }
+  const h = new Headers({
+    "Content-Type": TIPOS[ext],
+    "Cache-Control": midia ? "public, max-age=86400" : "public, max-age=60",
+    "X-Content-Type-Options": "nosniff",
+    "Accept-Ranges": "bytes"
   });
+  ["Content-Range", "Content-Length"].forEach(k => { if (r.headers.get(k)) h.set(k, r.headers.get(k)); });
+  return new Response(r.body, { status: r.status, headers: h });
 }
 
 export default {

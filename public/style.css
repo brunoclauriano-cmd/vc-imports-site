@@ -110,8 +110,7 @@ h3 { font-weight: 700; }
   position: relative; overflow: hidden;
   background:
     radial-gradient(60% 70% at 85% 30%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%),
-    radial-gradient(40% 50% at 0% 100%, color-mix(in srgb, var(--brand) 10%, transparent), transparent 70%),
-    var(--bg);
+    radial-gradient(40% 50% at 0% 100%, color-mix(in srgb, var(--brand) 10%, transparent), transparent 70%);
 }
 .hero-inner {
   display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 48px;
@@ -180,7 +179,7 @@ h3 { font-weight: 700; }
 }
 
 /* Números */
-.numeros { border-block: 1px solid var(--line); background: var(--surface); }
+.numeros { border-block: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 78%, transparent); }
 .numeros-inner { display: grid; grid-template-columns: repeat(4, 1fr); padding-block: 28px; gap: 16px; }
 .num { display: grid; gap: 2px; text-align: center; }
 .num strong { font-family: var(--f-display); font-stretch: 118%; font-weight: 900; font-size: clamp(1.6rem, 3.4vw, 2.4rem); color: var(--brand); font-variant-numeric: tabular-nums; line-height: 1.1; }
@@ -239,7 +238,7 @@ h3 { font-weight: 700; }
 .card .btn { width: 100%; padding: 12px 16px; font-size: .95rem; }
 
 /* Benefícios */
-.beneficios { padding-block: 72px; background: var(--surface); border-block: 1px solid var(--line); }
+.beneficios { padding-block: 72px; background: color-mix(in srgb, var(--surface) 78%, transparent); border-block: 1px solid var(--line); }
 .ben-grade { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 36px; }
 .ben { display: grid; gap: 10px; align-content: start; }
 .ben-ico { width: 44px; height: 44px; color: var(--brand); }
@@ -269,7 +268,7 @@ h3 { font-weight: 700; }
 @media (max-width: 760px) { .passos-lista { grid-template-columns: 1fr; } }
 
 /* Loja */
-.loja { padding-block: 72px; background: var(--surface); border-top: 1px solid var(--line); }
+.loja { padding-block: 72px; background: color-mix(in srgb, var(--surface) 82%, transparent); border-top: 1px solid var(--line); }
 .loja-inner { display: grid; gap: 32px; grid-template-columns: 1fr 1.3fr; align-items: center; }
 .loja-txt { display: grid; gap: 12px; min-width: 0; }
 .endereco { font-size: 1.1rem; margin: 6px 0 0; }
@@ -285,7 +284,7 @@ h3 { font-weight: 700; }
 /* Chamada final */
 .final {
   padding-block: 80px; text-align: center;
-  background: radial-gradient(50% 80% at 50% 100%, color-mix(in srgb, var(--brand) 28%, transparent), transparent 70%), var(--bg);
+  background: radial-gradient(50% 80% at 50% 100%, color-mix(in srgb, var(--brand) 28%, transparent), transparent 70%);
 }
 .final-inner { display: grid; justify-items: center; gap: 28px; }
 .final h2 { font-size: clamp(1.9rem, 5vw, 3.4rem); font-weight: 900; font-stretch: 118%; max-width: 20ch; }
@@ -400,3 +399,29 @@ form input.invalido { border-color: var(--erro); }
 @keyframes an-pisca { 0%, 100% { opacity: .35; transform: scale(.85) rotate(0deg); } 50% { opacity: 1; transform: scale(1.15) rotate(20deg); } }
 @media (max-width: 480px) { .ano-novo { font-size: .85rem; gap: 8px; } .an-sub { display: block; } }
 @media (prefers-reduced-motion: reduce) { .ano-novo, .an-brilho { animation: none; } }
+
+/* ---------- Fundo animado ---------- */
+main, .rodape, .ano-novo { position: relative; z-index: 1; }
+.fundo-animado { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.fa-logo {
+  position: absolute; left: 50%; top: 52%; width: min(78vmin, 720px); height: auto;
+  translate: -50% -50%; border-radius: 50%; opacity: .07;
+  filter: grayscale(.2) drop-shadow(0 0 60px rgba(240,123,52,.6));
+  animation: fa-gira 90s linear infinite, fa-pulsa 6s ease-in-out infinite;
+}
+.fa-orbe { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .32; will-change: transform; }
+.fa-o1 { width: 46vmax; height: 46vmax; left: -14vmax; top: -10vmax; background: radial-gradient(circle, #f07b34, transparent 65%); animation: fa-flutua1 26s ease-in-out infinite; }
+.fa-o2 { width: 38vmax; height: 38vmax; right: -12vmax; top: 30%; background: radial-gradient(circle, #ff9a3c, transparent 65%); animation: fa-flutua2 32s ease-in-out infinite; opacity: .22; }
+.fa-o3 { width: 30vmax; height: 30vmax; left: 30%; bottom: -14vmax; background: radial-gradient(circle, #ffb347, transparent 65%); animation: fa-flutua1 38s ease-in-out infinite reverse; opacity: .18; }
+.fa-faisca {
+  position: absolute; left: var(--x); bottom: -12px; width: 3px; height: 3px; border-radius: 50%;
+  background: #ffb347; box-shadow: 0 0 10px 3px rgba(255,150,60,.8);
+  animation: fa-sobe 11s linear infinite; animation-delay: var(--d); opacity: 0;
+}
+@keyframes fa-gira { to { rotate: 360deg; } }
+@keyframes fa-pulsa { 0%, 100% { opacity: .055; scale: 1; } 50% { opacity: .1; scale: 1.04; } }
+@keyframes fa-flutua1 { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(8vmax, 6vmax); } }
+@keyframes fa-flutua2 { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-7vmax, -5vmax); } }
+@keyframes fa-sobe { 0% { transform: translate(0, 0); opacity: 0; } 10% { opacity: 1; } 80% { opacity: .8; } 100% { transform: translate(30px, -105vh); opacity: 0; } }
+@media (max-width: 760px) { .fa-logo { width: 92vmin; } .fa-orbe { filter: blur(50px); } }
+@media (prefers-reduced-motion: reduce) { .fa-logo, .fa-orbe, .fa-faisca { animation: none; } .fa-faisca { display: none; } }

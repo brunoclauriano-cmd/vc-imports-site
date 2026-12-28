@@ -20,6 +20,12 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Faixa de Ano Novo: some sozinha depois de 15/01/2027 (script no fim da página) -->
+  <div class="ano-novo" id="ano-novo" role="note">
+    <span class="an-brilho" aria-hidden="true">✦</span>
+    <p><strong>Feliz Ano Novo!</strong> <span class="an-sub">Comece 2027 sobre duas rodas elétricas com a VC Imports.</span></p>
+    <span class="an-brilho" aria-hidden="true">✦</span>
+  </div>
   <header class="topo">
     <div class="wrap topo-inner">
       <a href="#inicio" class="logo" id="logo"><span class="logo-txt" data-cfg="nomeLoja">VC Imports</span></a>
@@ -268,6 +274,7 @@
     </div>
   </div>
 
+  <script>if (new Date() > new Date("2027-01-16T00:00:00-03:00")) { var an = document.getElementById("ano-novo"); if (an) an.remove(); }</script>
   <script src="config.js"></script>
   <script src="script.js"></script>
 </body>

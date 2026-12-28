@@ -372,3 +372,20 @@ form input.invalido { border-color: var(--erro); }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .revelar.pre { opacity: 1; transform: none; }
 }
+
+/* ---------- Faixa de Ano Novo ---------- */
+.ano-novo {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  padding: 9px 16px; text-align: center; color: #1a1006;
+  background: linear-gradient(100deg, #f07b34 0%, #ffb347 35%, #ffd98a 50%, #ffb347 65%, #f07b34 100%);
+  background-size: 220% 100%; animation: an-brilho-fundo 7s ease-in-out infinite;
+  font-size: .95rem; line-height: 1.3;
+}
+.ano-novo p { margin: 0; }
+.ano-novo strong { font-family: "Archivo", sans-serif; font-weight: 900; letter-spacing: .02em; text-transform: uppercase; }
+.an-brilho { font-size: 1.05rem; animation: an-pisca 1.8s ease-in-out infinite; }
+.an-brilho:last-child { animation-delay: .9s; }
+@keyframes an-brilho-fundo { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes an-pisca { 0%, 100% { opacity: .35; transform: scale(.85) rotate(0deg); } 50% { opacity: 1; transform: scale(1.15) rotate(20deg); } }
+@media (max-width: 480px) { .ano-novo { font-size: .85rem; gap: 8px; } .an-sub { display: block; } }
+@media (prefers-reduced-motion: reduce) { .ano-novo, .an-brilho { animation: none; } }

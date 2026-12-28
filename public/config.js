@@ -22,7 +22,7 @@ window.VC_CONFIG = {
   horario: "",
 
   // Motos que se alternam na foto grande do topo (nome + modelo, como no catálogo).
-  vitrine: ["Savage Veloster", "Soyan Falcon SY-86", "TANK Geração 2"],
+  vitrine: ["TANK GT 400 Pró", "Savage Veloster", "Soyan Falcon SY-86", "TANK Geração 2"],
 
   // Opcional: URL que recebe os leads em JSON (ex.: Google Apps Script,
   // Make, Zapier, RD Station). Deixe "" para não usar.
@@ -32,6 +32,23 @@ window.VC_CONFIG = {
   // "destaques" são os itens que aparecem ao ampliar a foto.
   // Motos sem foto mostram uma imagem provisória.
   motos: [
+    {
+      nome: "TANK", modelo: "GT 400 Pró", categoria: "Scooter",
+      motor: "1000W (pico de 2000W)", autonomia: "Até 100 km", preco: "R$ 12.500,00",
+      imagens: ["imagens/tank-gt400-pro-1.jpg", "imagens/tank-gt400-pro-2.jpg", "imagens/tank-gt400-pro-3.jpg", "imagens/tank-gt400-pro-4.jpg", "imagens/tank-gt400-pro-5.jpg", "imagens/tank-gt400-pro-6.jpg"],
+      destaques: [
+        "Motor de 1000W com pico de 2000W",
+        "Bateria de lítio LFP 72V 33Ah",
+        "Autonomia de até 100 km",
+        "Suporta até 200 kg",
+        "Bluetooth",
+        "Marcha ré",
+        "Pisca-alerta",
+        "Alarme e trava nas rodas",
+        "Freios a disco",
+        "Acompanha baú"
+      ]
+    },
     {
       nome: "TANK", modelo: "Geração 2", categoria: "Scooter",
       motor: "1000W", preco: "R$ 11.200,00",

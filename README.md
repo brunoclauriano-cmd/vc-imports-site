@@ -5,7 +5,7 @@
 - O site lê o catálogo de `/api/catalogo`. Se não houver catálogo salvo pelo painel, usa `config.js`.
 
 ## Publicar (Cloudflare, plano gratuito)
-1. Criar o KV: `npx wrangler kv namespace create VC` e colocar o id em `wrangler.jsonc`.
+1. KV `VC` já criado (id em `wrangler.jsonc`).
 2. `npx wrangler deploy` (ou ligar o repositório no Cloudflare: Workers & Pages > Criar > Importar repositório).
 3. Senha inicial: `npx wrangler secret put ADMIN_SENHA`. Depois troque pelo painel, aba Senha.
 4. Domínio: Workers > vc-imports-site > Configurações > Domínios > adicionar vcimports.com.br.

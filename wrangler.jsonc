@@ -9,7 +9,7 @@
     "run_worker_first": ["/api/*", "/fotos/*", "/admin", "/admin/*"]
   },
   "kv_namespaces": [
-    { "binding": "VC", "id": "COLOCAR_ID_DO_KV" }
+    { "binding": "VC", "id": "ac526ae9b0c9424f94bfa707cf045f83" }
   ],
   "observability": { "enabled": true }
 }

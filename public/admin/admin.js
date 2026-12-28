@@ -71,7 +71,7 @@
         nome: m.nome || "", modelo: m.modelo || "", categoria: m.categoria || "",
         motor: m.motor || "", autonomia: m.autonomia || "", velocidade: m.velocidade || "",
         preco: m.preco || "", imagens: [...(m.imagens || [])], destaques: [...(m.destaques || [])],
-        vitrine: vit.has(titulo(m)), ativo: true
+        vitrine: vit.has(titulo(m)), ativo: m.ativo !== false
       })),
       novo: true
     };

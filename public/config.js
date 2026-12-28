@@ -22,13 +22,14 @@ window.VC_CONFIG = {
   horario: "",
 
   // Motos que se alternam na foto grande do topo (nome + modelo, como no catálogo).
-  vitrine: ["TANK GT 400 Pró", "Savage Veloster", "Soyan Falcon SY-86", "TANK Geração 2"],
+  vitrine: ["TANK GT 400 Pró", "Soyan Falcon SY-86", "TANK Geração 2"],
 
   // Opcional: URL que recebe os leads em JSON (ex.: Google Apps Script,
   // Make, Zapier, RD Station). Deixe "" para não usar.
   webhookLeads: "",
 
-  // Catálogo. "imagens" é a lista de fotos (a primeira aparece no card).
+  // Catálogo. "ativo: false" esconde a moto do site sem apagar.
+  // "imagens" é a lista de fotos (a primeira aparece no card).
   // "destaques" são os itens que aparecem ao ampliar a foto.
   // Motos sem foto mostram uma imagem provisória.
   motos: [
@@ -88,7 +89,7 @@ window.VC_CONFIG = {
     },
     {
       nome: "Panda", modelo: "A4", categoria: "Scooter",
-      motor: "1000W", autonomia: "45 a 55 km", preco: "R$ 8.499,00",
+      motor: "1000W", autonomia: "45 a 55 km", preco: "R$ 8.999,00",
       imagens: ["imagens/panda-a4-1.jpg", "imagens/panda-a4-2.jpg", "imagens/panda-a4-3.jpg"],
       destaques: [
         "Motor de 1000W",
@@ -103,7 +104,7 @@ window.VC_CONFIG = {
       ]
     },
     {
-      nome: "Quadriciclo", modelo: "", categoria: "Quadriciclo",
+      ativo: false, nome: "Quadriciclo", modelo: "", categoria: "Quadriciclo",
       motor: "1000W", autonomia: "50 km", velocidade: "32 km/h", preco: "R$ 12.900,00",
       imagens: ["imagens/quadriciclo-1.jpg", "imagens/quadriciclo-2.jpg", "imagens/quadriciclo-3.jpg"],
       destaques: [
@@ -133,7 +134,7 @@ window.VC_CONFIG = {
       ]
     },
     {
-      nome: "JCL", modelo: "Biz", categoria: "Scooter",
+      ativo: false, nome: "JCL", modelo: "Biz", categoria: "Scooter",
       motor: "1000W", velocidade: "32 km/h", preco: "R$ 8.990,00",
       imagens: ["imagens/jcl-biz-1.jpg", "imagens/jcl-biz-2.jpg", "imagens/jcl-biz-3.jpg"],
       destaques: [
@@ -152,7 +153,7 @@ window.VC_CONFIG = {
       ]
     },
     {
-      nome: "Savage", modelo: "Veloster", categoria: "Scooter",
+      ativo: false, nome: "Savage", modelo: "Veloster", categoria: "Scooter",
       motor: "1000W", autonomia: "50 a 70 km", velocidade: "32 km/h", preco: "R$ 12.490,00",
       imagens: ["imagens/savage-veloster-1.jpg", "imagens/savage-veloster-2.jpg", "imagens/savage-veloster-3.jpg"],
       destaques: [
@@ -186,7 +187,7 @@ window.VC_CONFIG = {
       ]
     },
     {
-      nome: "Yoyo", modelo: "Racing Sport", categoria: "Scooter",
+      ativo: false, nome: "Yoyo", modelo: "Racing Sport", categoria: "Scooter",
       motor: "1000W", autonomia: "45 a 50 km", velocidade: "32 km/h", preco: "R$ 6.900,00",
       imagens: ["imagens/yoyo-racing-sport-1.jpg"],
       destaques: [
@@ -202,7 +203,7 @@ window.VC_CONFIG = {
     },
     {
       nome: "Foston", modelo: "X15", categoria: "Scooter",
-      motor: "1000W", velocidade: "32 km/h", preco: "R$ 6.200,00",
+      motor: "1000W", velocidade: "32 km/h", preco: "R$ 5.499,00",
       imagens: ["imagens/foston-x15-1.jpg"],
       destaques: [
         "Motor de 1000W",
@@ -216,7 +217,7 @@ window.VC_CONFIG = {
     },
     {
       nome: "Zub", modelo: "Paris", categoria: "Retrô",
-      motor: "1000W", autonomia: "50 a 60 km", velocidade: "32 km/h", preco: "R$ 7.999,00",
+      motor: "1000W", autonomia: "50 a 60 km", velocidade: "32 km/h", preco: "R$ 8.499,00",
       imagens: ["imagens/zub-paris-1.jpg"],
       destaques: [
         "Motor de 1000W",
@@ -229,7 +230,7 @@ window.VC_CONFIG = {
       ]
     },
     {
-      nome: "Foston", modelo: "X24 Max", categoria: "Scooter",
+      ativo: false, nome: "Foston", modelo: "X24 Max", categoria: "Scooter",
       motor: "1000W", autonomia: "50 km", preco: "R$ 6.200,00",
       imagens: ["imagens/foston-x24-max-1.jpg", "imagens/foston-x24-max-2.jpg", "imagens/foston-x24-max-3.jpg"],
       destaques: [
@@ -243,7 +244,7 @@ window.VC_CONFIG = {
       ]
     },
     {
-      nome: "M6", modelo: "", categoria: "Scooter",
+      ativo: false, nome: "M6", modelo: "", categoria: "Scooter",
       motor: "1000W", autonomia: "40 a 45 km", preco: "R$ 10.900,00",
       imagens: ["imagens/m6-1.jpg", "imagens/m6-2.jpg", "imagens/m6-3.jpg"],
       destaques: [
@@ -261,7 +262,7 @@ window.VC_CONFIG = {
     },
     {
       nome: "M16", modelo: "", categoria: "Scooter",
-      autonomia: "40 a 45 km", velocidade: "32 km/h", preco: "R$ 11.500,00",
+      autonomia: "40 a 45 km", velocidade: "32 km/h", preco: "R$ 9.999,00",
       imagens: ["imagens/m16-1.jpg", "imagens/m16-2.jpg", "imagens/m16-3.jpg"],
       destaques: [
         "Bateria de lítio 60V 36Ah",
@@ -275,7 +276,7 @@ window.VC_CONFIG = {
       ]
     },
     {
-      nome: "Tuc Tuc", modelo: "", categoria: "Triciclo",
+      ativo: false, nome: "Tuc Tuc", modelo: "", categoria: "Triciclo",
       autonomia: "45 a 50 km", velocidade: "32 km/h", preco: "R$ 13.000,00",
       imagens: ["imagens/tuc-tuc-1.jpg", "imagens/tuc-tuc-2.jpg", "imagens/tuc-tuc-3.jpg"],
       destaques: [

@@ -7,7 +7,7 @@
     : Array.isArray(v) ? v.map(esc) : (v && typeof v === "object") ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, esc(x)])) : v;
 
   function juntar(cat) {
-    if (!cat || !Array.isArray(cat.motos) || !cat.motos.length) return base;
+    if (!cat || !Array.isArray(cat.motos) || !cat.motos.length) return { ...base, motos: base.motos.filter(m => m.ativo !== false) };
     cat = { ...cat, motos: esc(cat.motos) };
     const cfg = { ...base };
     const loja = cat.loja || {};

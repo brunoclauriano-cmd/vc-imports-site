@@ -136,6 +136,25 @@ window.VC_CONFIG = {
       ]
     },
     {
+      nome: "Triciclo Soyan", modelo: "SY X4", categoria: "Triciclo",
+      motor: "1000W", velocidade: "32 km/h", preco: "R$ 9.999,00",
+      imagens: ["imagens/triciclo-soyan-x4-1.jpg"],
+      destaques: [
+        "Motor de 1000W",
+        "Bateria de lítio removível 64V 23Ah",
+        "Carregador bivolt",
+        "Farol LED de alta luminosidade",
+        "Freio a disco hidráulico dianteiro",
+        "Freio no pé",
+        "Velocidade máxima de 32 km/h",
+        "Alto-falante Bluetooth integrado",
+        "Resistente à chuva",
+        "Marcha ré",
+        "Baú traseiro integrado",
+        "Porta USB para carregar o celular"
+      ]
+    },
+    {
       nome: "Triciclo", modelo: "Bolin", categoria: "Triciclo",
       motor: "800W", velocidade: "32 km/h", preco: "R$ 8.490,00",
       imagens: ["imagens/triciclo-bolin-1.jpg", "imagens/triciclo-bolin-2.jpg", "imagens/triciclo-bolin-3.jpg"],

@@ -69,7 +69,7 @@ window.VC_CONFIG = {
     {
       nome: "TANK", modelo: "Zub", categoria: "Scooter",
       motor: "1000W", velocidade: "32 km/h", preco: "R$ 11.500,00",
-      imagens: ["imagens/tank-zub-1.jpg", "imagens/tank-zub-2.jpg", "imagens/tank-zub-3.jpg", "imagens/tank-zub-4.jpg", "imagens/tank-zub-5.jpg"],
+      imagens: ["imagens/tank-zub-1.jpg", "imagens/tank-zub-2.jpg", "imagens/tank-zub-3.jpg", "imagens/tank-zub-4.jpg", "imagens/tank-zub-5.jpg", "imagens/tank-zub-video.mp4"],
       destaques: [
         "Motor de 1000W",
         "Bateria de lítio 76V 27Ah",

@@ -54,7 +54,11 @@ function iniciar(cfg) {
       <text x="200" y="270" text-anchor="middle" fill="#f3f4f6" font-family="Arial" font-size="20" font-weight="bold">${titulo(m)}</text></svg>`;
     return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   }
-  const fotos = m => (m.imagens && m.imagens.length) ? m.imagens : [m.imagem || placeholder(m)];
+  const ehVideo = u => /\.mp4$/i.test(u);
+  const capaVideo = u => u.replace(/\.mp4$/i, ".jpg");
+  const midias = m => (m.imagens && m.imagens.length) ? m.imagens : [m.imagem || placeholder(m)];
+  const fotos = m => { const f = midias(m).filter(u => !ehVideo(u)); return f.length ? f : [placeholder(m)]; };
+  const temVideo = m => midias(m).some(ehVideo);
 
   const ICO = {
     motor: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 1 3 9h4l-1 6 6-8H8z" fill="currentColor"/></svg>',
@@ -104,14 +108,14 @@ function iniciar(cfg) {
         m.autonomia && `<li>${ICO.autonomia}${m.autonomia}</li>`,
         m.velocidade && `<li>${ICO.velocidade}${m.velocidade}</li>`
       ].filter(Boolean).join("");
-      const n = fotos(m).length;
+      const n = midias(m).filter(u => !ehVideo(u)).length;
       const card = document.createElement("article");
       card.className = "card";
       card.innerHTML = `
         <button class="card-foto" type="button" aria-label="Ver fotos e detalhes de ${titulo(m)}">
           <img loading="lazy" src="${fotos(m)[0]}" alt="${titulo(m)}">
           ${m.categoria ? `<span class="card-tag">${m.categoria}</span>` : ""}
-          ${n > 1 ? `<span class="card-fotos">${n} fotos</span>` : ""}
+          ${n > 1 || temVideo(m) ? `<span class="card-fotos">${n > 1 ? n + " fotos" : ""}${n > 1 && temVideo(m) ? " + " : ""}${temVideo(m) ? "vídeo" : ""}</span>` : ""}
         </button>
         <div class="card-corpo">
           <h3>${titulo(m)}</h3>
@@ -195,7 +199,7 @@ function iniciar(cfg) {
   // ---------- Modais ----------
   let motoAtual = null;
   function abrir(id) { const el = $(id); el.classList.add("aberto"); el.setAttribute("aria-hidden", "false"); document.body.style.overflow = "hidden"; }
-  function fechar(el) { el.classList.remove("aberto"); el.setAttribute("aria-hidden", "true"); if (!$(".modal.aberto")) document.body.style.overflow = ""; }
+  function fechar(el) { const v = $("#lb-video"); if (v && !v.paused) v.pause(); el.classList.remove("aberto"); el.setAttribute("aria-hidden", "true"); if (!$(".modal.aberto")) document.body.style.overflow = ""; }
   $$(".modal").forEach(mod => mod.addEventListener("click", e => {
     if (e.target === mod || e.target.hasAttribute("data-fechar")) fechar(mod);
   }));
@@ -213,8 +217,10 @@ function iniciar(cfg) {
     const specs = [m.motor && "Motor: " + m.motor, m.autonomia && "Autonomia: " + m.autonomia, m.velocidade && "Velocidade: " + m.velocidade].filter(Boolean);
     $("#lb-specs").innerHTML = specs.map(s => `<li>${s}</li>`).join("");
     $("#lb-destaques").innerHTML = (m.destaques || []).map(d => `<li>${d}</li>`).join("");
-    const lista = fotos(m);
-    $("#lb-thumbs").innerHTML = lista.length > 1 ? lista.map((f, k) => `<button type="button" data-k="${k}" aria-label="Foto ${k + 1}"><img src="${f}" alt=""></button>`).join("") : "";
+    const lista = [...fotos(m), ...midias(m).filter(ehVideo)];
+    $("#lb-thumbs").innerHTML = lista.length > 1 ? lista.map((f, k) => ehVideo(f)
+      ? `<button type="button" data-k="${k}" aria-label="Vídeo"><img src="${capaVideo(f)}" alt=""><span class="play" aria-hidden="true">▶</span></button>`
+      : `<button type="button" data-k="${k}" aria-label="Foto ${k + 1}"><img src="${f}" alt=""></button>`).join("") : "";
     $$("#lb-thumbs button").forEach(b => b.onclick = () => mostrarFoto(+b.dataset.k));
     $("#lb-prev").hidden = $("#lb-next").hidden = lista.length < 2;
     mostrarFoto(0);
@@ -224,9 +230,18 @@ function iniciar(cfg) {
 
   let fotoAtual = 0;
   function mostrarFoto(k) {
-    const lista = fotos(motoAtual);
+    const lista = [...fotos(motoAtual), ...midias(motoAtual).filter(ehVideo)];
     fotoAtual = (k + lista.length) % lista.length;
-    $("#lb-img").src = lista[fotoAtual];
+    const atual = lista[fotoAtual], vid = $("#lb-video");
+    if (!vid.paused) vid.pause();
+    if (ehVideo(atual)) {
+      vid.poster = capaVideo(atual);
+      if (vid.getAttribute("src") !== atual) vid.src = atual;
+      vid.hidden = false; $("#lb-img").hidden = true;
+    } else {
+      vid.hidden = true; $("#lb-img").hidden = false;
+      $("#lb-img").src = atual;
+    }
     $$("#lb-thumbs button").forEach((b, i) => b.classList.toggle("ativo", i === fotoAtual));
   }
   $("#lb-prev").onclick = () => mostrarFoto(fotoAtual - 1);

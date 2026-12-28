@@ -316,7 +316,8 @@ h3 { font-weight: 700; }
 .modal-box { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; width: 100%; max-height: 100%; overflow: auto; }
 .lightbox-box { max-width: 960px; }
 .lb-galeria { position: relative; background: #000; }
-.lb-galeria img { width: 100%; max-height: 62vh; object-fit: contain; }
+.lb-galeria img, .lb-galeria video { display: block; width: 100%; max-height: 62vh; object-fit: contain; background: #000; }
+.lb-galeria [hidden] { display: none; }
 .seta {
   position: absolute; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; border-radius: 50%;
   border: 0; background: rgba(0,0,0,.6); color: #fff; font-size: 1.8rem; line-height: 1; cursor: pointer;
@@ -328,6 +329,8 @@ h3 { font-weight: 700; }
 .lb-thumbs button { padding: 0; border: 2px solid transparent; border-radius: 10px; overflow: hidden; background: none; cursor: pointer; flex-shrink: 0; opacity: .6; }
 .lb-thumbs button.ativo { border-color: var(--brand); opacity: 1; }
 .lb-thumbs img { width: 76px; height: 58px; object-fit: cover; }
+.lb-thumbs button { position: relative; }
+.lb-thumbs .play { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-size: 22px; text-shadow: 0 1px 4px #000; pointer-events: none; }
 .lb-info { padding: 18px 22px 22px; display: grid; gap: 10px; }
 .lb-cat { margin: 0; color: var(--brand); font-weight: 700; font-size: .78rem; text-transform: uppercase; letter-spacing: .12em; }
 .lb-info h3 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 900; font-stretch: 115%; }
@@ -345,7 +348,7 @@ h3 { font-weight: 700; }
   position: absolute; top: 10px; right: 10px; z-index: 3; width: 40px; height: 40px; border-radius: 50%;
   border: 0; background: rgba(0,0,0,.65); color: #fff; font-size: 1.5rem; cursor: pointer;
 }
-@media (max-width: 600px) { .lb-galeria img { max-height: 46vh; } }
+@media (max-width: 600px) { .lb-galeria img, .lb-galeria video { max-height: 46vh; } }
 
 .form-box { max-width: 460px; padding: 26px; }
 .form-box h3 { font-size: 1.6rem; font-weight: 900; }

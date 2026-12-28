@@ -179,8 +179,9 @@
     ul.innerHTML = fotosEd.length ? "" : `<li class="vazio">Nenhuma foto ainda.</li>`;
     fotosEd.forEach((f, k) => {
       const li = document.createElement("li");
-      li.innerHTML = `<img src="${esc(src(f))}" alt="Foto ${k + 1}">
-        ${k === 0 ? `<span class="capa">Capa</span>` : ""}
+      const video = /\.mp4$/i.test(f);
+      li.innerHTML = `<img src="${esc(src(video ? f.replace(/\.mp4$/i, ".jpg") : f))}" alt="${video ? "Vídeo" : "Foto " + (k + 1)}">
+        ${video ? `<span class="capa">Vídeo</span>` : k === 0 ? `<span class="capa">Capa</span>` : ""}
         <div class="foto-acoes">
           <button type="button" data-f="esq" aria-label="Mover para a esquerda" ${k === 0 ? "disabled" : ""}>‹</button>
           <button type="button" data-f="tirar" aria-label="Remover foto">×</button>

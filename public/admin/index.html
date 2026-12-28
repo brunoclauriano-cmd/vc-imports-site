@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel VC Imports</title>
+  <link rel="icon" href="/imagens/favicon.png">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <!-- Login -->
+  <main id="tela-login" class="login" hidden>
+    <form id="form-login" class="login-box">
+      <img src="/imagens/logo.png" alt="" class="login-logo">
+      <h1>Painel da loja</h1>
+      <p class="suave">Entre com a senha para editar as motos do site.</p>
+      <label>Senha
+        <input type="password" name="senha" autocomplete="current-password" required>
+      </label>
+      <p class="erro" id="erro-login" role="alert"></p>
+      <button class="btn" type="submit">Entrar</button>
+    </form>
+  </main>
+
+  <!-- Painel -->
+  <div id="tela-painel" hidden>
+    <header class="topo">
+      <div class="topo-inner">
+        <a class="marca" href="/" target="_blank" rel="noopener"><img src="/imagens/logo.png" alt=""> <span>Painel</span></a>
+        <nav class="abas" role="tablist">
+          <button type="button" class="aba ativa" data-aba="motos">Motos</button>
+          <button type="button" class="aba" data-aba="loja">Loja</button>
+          <button type="button" class="aba" data-aba="conta">Senha</button>
+        </nav>
+        <a class="btn btn-ghost btn-peq" href="/" target="_blank" rel="noopener">Ver site</a>
+      </div>
+    </header>
+
+    <main class="conteudo">
+      <section id="aba-motos">
+        <div class="barra">
+          <div>
+            <h1>Motos do site</h1>
+            <p class="suave" id="resumo"></p>
+          </div>
+          <button class="btn" type="button" id="btn-nova">+ Incluir moto</button>
+        </div>
+        <ul id="lista" class="lista"></ul>
+      </section>
+
+      <section id="aba-loja" hidden>
+        <h1>Dados da loja</h1>
+        <form id="form-loja" class="cartao campos">
+          <label>WhatsApp do comercial (com DDD)
+            <input name="whatsapp" inputmode="tel" placeholder="43 99932-2865">
+          </label>
+          <label>Instagram
+            <input name="instagram" placeholder="@vcimports._">
+          </label>
+          <label class="largo">Endereço (aparece no mapa)
+            <input name="endereco">
+          </label>
+          <label class="largo">Horário de funcionamento
+            <input name="horario" placeholder="Ex.: Seg a Sex 9h às 18h, Sáb 9h às 13h">
+          </label>
+          <div class="largo"><button class="btn" type="submit">Salvar dados da loja</button></div>
+        </form>
+      </section>
+
+      <section id="aba-conta" hidden>
+        <h1>Trocar senha</h1>
+        <form id="form-senha" class="cartao campos">
+          <label class="largo">Senha atual
+            <input type="password" name="atual" autocomplete="current-password" required>
+          </label>
+          <label class="largo">Nova senha (mínimo 8 caracteres)
+            <input type="password" name="nova" autocomplete="new-password" minlength="8" required>
+          </label>
+          <p class="erro largo" id="erro-senha" role="alert"></p>
+          <div class="largo"><button class="btn" type="submit">Trocar senha</button></div>
+        </form>
+        <button class="btn btn-ghost" type="button" id="btn-sair">Sair do painel</button>
+      </section>
+    </main>
+  </div>
+
+  <!-- Editor de moto -->
+  <div class="modal" id="editor" aria-hidden="true">
+    <form class="modal-box" id="form-moto" role="dialog" aria-modal="true" aria-labelledby="ed-titulo">
+      <div class="modal-topo">
+        <h2 id="ed-titulo">Moto</h2>
+        <button type="button" class="fechar" data-fechar aria-label="Fechar">×</button>
+      </div>
+      <div class="modal-corpo campos">
+        <label>Nome *
+          <input name="nome" required placeholder="Ex.: Soyan Falcon">
+        </label>
+        <label>Modelo
+          <input name="modelo" placeholder="Ex.: SY-86">
+        </label>
+        <label>Categoria
+          <input name="categoria" list="categorias" placeholder="Ex.: Scooter">
+          <datalist id="categorias"></datalist>
+        </label>
+        <label>Preço
+          <input name="preco" inputmode="decimal" placeholder="Ex.: 10999 (vazio = Consulte)">
+        </label>
+        <label>Motor
+          <input name="motor" placeholder="Ex.: 1000W">
+        </label>
+        <label>Autonomia
+          <input name="autonomia" placeholder="Ex.: 72 km">
+        </label>
+        <label>Velocidade
+          <input name="velocidade" placeholder="Ex.: 50 km/h">
+        </label>
+        <div class="checks">
+          <label class="check"><input type="checkbox" name="ativo"> Aparece no site</label>
+          <label class="check"><input type="checkbox" name="vitrine"> Destaque no topo do site</label>
+        </div>
+        <label class="largo">Destaques (um por linha)
+          <textarea name="destaques" rows="6" placeholder="Bateria de lítio&#10;Freios a disco"></textarea>
+        </label>
+        <div class="largo">
+          <span class="rotulo">Fotos (a primeira aparece no catálogo)</span>
+          <ul class="fotos" id="ed-fotos"></ul>
+          <label class="btn btn-ghost btn-arquivo">
+            + Adicionar fotos
+            <input type="file" id="ed-arquivo" accept="image/*" multiple>
+          </label>
+          <p class="suave peq" id="ed-envio"></p>
+        </div>
+      </div>
+      <div class="modal-rodape">
+        <button type="button" class="btn btn-perigo btn-ghost" id="ed-excluir">Excluir moto</button>
+        <span class="espaco"></span>
+        <button type="button" class="btn btn-ghost" data-fechar>Cancelar</button>
+        <button type="submit" class="btn" id="ed-salvar">Salvar</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Confirmação -->
+  <div class="modal" id="confirma" aria-hidden="true">
+    <div class="modal-box modal-peq" role="alertdialog" aria-modal="true" aria-labelledby="cf-texto">
+      <div class="modal-corpo">
+        <p id="cf-texto"></p>
+      </div>
+      <div class="modal-rodape">
+        <span class="espaco"></span>
+        <button type="button" class="btn btn-ghost" id="cf-nao">Cancelar</button>
+        <button type="button" class="btn btn-perigo" id="cf-sim">Excluir</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+  <script src="/config.js"></script>
+  <script src="/admin/admin.js"></script>
+</body>
+</html>

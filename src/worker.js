@@ -1,6 +1,6 @@
 /* =========================================================
    VC Imports: servidor do site e do painel /admin
-   - Arquivos do site: pasta public/ (servidos pelo binding ASSETS)
+   - Arquivos do site: pasta public/ deste repositório no GitHub
    - Catálogo e fotos novas: KV (binding VC)
    - Senha inicial: secret ADMIN_SENHA. Depois de trocada no painel,
      vale o hash guardado no KV.
@@ -156,9 +156,9 @@ async function login(req, env) {
   if (tent) await env.VC.delete(chaveTent);
   const exp = String(Date.now() + SESSAO_HORAS * 3600 * 1000);
   const versao = (await env.VC.get("cfg:versao_senha")) || "0";
-  const valor = `${exp}.${versao}.${await assinar(exp + "." + versao, env)}`;
+  const valor = exp + "." + versao + "." + (await assinar(exp + "." + versao, env));
   return json({ ok: true }, 200, {
-    "Set-Cookie": `vc_sessao=${valor}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${SESSAO_HORAS * 3600}`
+    "Set-Cookie": "vc_sessao=" + valor + "; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=" + (SESSAO_HORAS * 3600)
   });
 }
 function sair() {
@@ -173,9 +173,9 @@ async function trocarSenha(req, env) {
   await env.VC.put("cfg:versao_senha", versao);
   // Gera um cookie novo para quem trocou (os outros aparelhos saem).
   const exp = String(Date.now() + SESSAO_HORAS * 3600 * 1000);
-  const valor = `${exp}.${versao}.${await assinar(exp + "." + versao, env)}`;
+  const valor = exp + "." + versao + "." + (await assinar(exp + "." + versao, env));
   return json({ ok: true }, 200, {
-    "Set-Cookie": `vc_sessao=${valor}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${SESSAO_HORAS * 3600}`
+    "Set-Cookie": "vc_sessao=" + valor + "; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=" + (SESSAO_HORAS * 3600)
   });
 }
 

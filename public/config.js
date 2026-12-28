@@ -119,6 +119,23 @@ window.VC_CONFIG = {
       ]
     },
     {
+      nome: "Irun", modelo: "S12", categoria: "Scooter",
+      motor: "1000W", autonomia: "75 km", velocidade: "32 km/h", preco: "R$ 8.800,00",
+      imagens: ["imagens/irun-s12-1.jpg"],
+      destaques: [
+        "Motor de 1000W com torque de 125 N.m",
+        "Bateria de lítio removível 60V 24Ah",
+        "Autonomia de 75 km",
+        "Recarga em 5 horas",
+        "Velocidade máxima de 32 km/h",
+        "Piloto automático",
+        "Bluetooth",
+        "Marcha ré",
+        "Pisca-alerta",
+        "Suporta até 180 kg"
+      ]
+    },
+    {
       nome: "Triciclo", modelo: "Bolin", categoria: "Triciclo",
       motor: "800W", velocidade: "32 km/h", preco: "R$ 8.490,00",
       imagens: ["imagens/triciclo-bolin-1.jpg", "imagens/triciclo-bolin-2.jpg", "imagens/triciclo-bolin-3.jpg"],
